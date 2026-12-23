@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact : atelier de fleurs, 12 rue des Halles à Nantes</title>
+<meta name="description" content="Écrivez à l'atelier de fleurs ou passez au 12 rue des Halles à Nantes, du mardi au samedi de 9h30 à 19h.">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="index.html">Atelier de fleurs</a><nav aria-label="Principal"><ul class="menu"><li><a href="index.html">Accueil</a></li><li><a href="creations.html">Créations</a></li><li><a href="ateliers.html">Ateliers</a></li><li><a href="tarifs.html">Tarifs</a></li><li><a href="contact.html" aria-current="page">Contact</a></li></ul></nav></div></header>
+<main>
+<section class="hero-type"><div class="wrap"><h1>Écrire à l'atelier</h1><div class="hero-foot"><p class="lede">Un bouquet, un abonnement ou une place le samedi : dites-nous ce que vous cherchez.</p><div class="actions"><a class="btn" href="#formulaire">Remplir le formulaire</a></div></div></div></section>
+
+<section class="section alt" id="formulaire"><div class="wrap"><div class="split">
+<div>
+<h2>Votre message</h2>
+<form class="form" id="contact-form" method="post">
+<label>Nom<input name="name" type="text" autocomplete="name" required></label>
+<label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+<label>Message<textarea name="message" rows="6" required></textarea></label>
+<label class="hp" aria-hidden="true">Ne pas remplir<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+<button class="btn" type="submit">Envoyer le message</button>
+<p id="form-status" role="status" aria-live="polite"></p>
+</form>
+</div>
+<div>
+<h2>Passer à l'atelier</h2>
+<ul class="rows">
+<li><h3>Adresse</h3><p>12 rue des Halles, Nantes</p></li>
+<li><h3>Horaires</h3><p>Du mardi au samedi, de 9h30 à 19h</p></li>
+</ul>
+</div>
+</div></div></section>
+
+<section class="section"><div class="wrap"><div class="split reverse"><figure><img src="images/etabli.svg" alt="Des mains arrangent des fleurs fraîches sur un établi en bois"></figure><div><h2>Que mettre dans le message ?</h2><p>Pour un bouquet, indiquez le jour souhaité. Pour l'atelier, le samedi qui vous intéresse et le nombre de places.</p></div></div></div></section>
+
+<section class="cta"><div class="wrap"><h2>Envie d'essayer vous-même ?</h2><p>L'atelier du samedi est à 45 €.</p><a class="btn" href="ateliers.html">Découvrir l'atelier</a></div></section>
+</main>
+<footer class="site-footer"><div class="wrap"><div><p class="brand">Atelier de fleurs</p><p>Fleuriste près des Halles, à Nantes.</p></div><p>12 rue des Halles, Nantes<br>Du mardi au samedi, 9h30 à 19h</p><p><a href="contact.html">Nous écrire</a><br><a href="https://pixabay.com">Photos : Pixabay</a></p></div></footer>
+<script>
+const form = document.getElementById("contact-form");
+const statusLine = document.getElementById("form-status");
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const button = form.querySelector("button");
+  button.disabled = true;
+  statusLine.textContent = "Envoi en cours…";
+  try {
+    const response = await fetch("__API_URL__/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(Object.fromEntries(new FormData(form)))
+    });
+    if (!response.ok) throw new Error("send failed");
+    form.reset();
+    statusLine.textContent = "Merci, votre message est envoyé.";
+  } catch (error) {
+    statusLine.textContent = "Le message n'est pas parti. Réessayez ou passez au 12 rue des Halles.";
+  } finally {
+    button.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
